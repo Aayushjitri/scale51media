@@ -3,25 +3,58 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #F7F6F2;
+  --foreground: #1A1A1A;
+  --card: #FFFFFF;
+  --card-border: #EBEBEB;
+  --muted: #6B6B6B;
+  --font-inter: "Inter", sans-serif;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+  .text-balance { text-wrap: balance; }
+
+  .scrollbar-none { scrollbar-width: none; -ms-overflow-style: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+
+  .heading-xl { font-size: 48px; font-weight: 800; letter-spacing: -1px; color: #1A1A1A; }
+  .heading-l  { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; color: #1A1A1A; }
+  .heading-m  { font-size: 24px; font-weight: 700; color: #1A1A1A; }
+  .heading-s  { font-size: 18px; font-weight: 600; color: #1A1A1A; }
+  .body-text  { font-size: 15px; font-weight: 400; line-height: 1.6; }
+  .caption    { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.8px; color: #6B6B6B; }
+  .score-text { font-size: 64px; font-weight: 900; color: #1A1A1A; }
 }
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, #EBEBEB 25%, #F5F5F5 50%, #EBEBEB 75%);
+  background-size: 800px 100%;
+}
+
+/* Onboarding slide animations */
+@keyframes slideFwd {
+  from { transform: translateX(36px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes slideBwd {
+  from { transform: translateX(-36px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+.animate-slide-fwd { animation: slideFwd 0.24s ease-out both; }
+.animate-slide-bwd { animation: slideBwd 0.24s ease-out both; }
+
+/* Camera oval pulse */
+@keyframes ovalPulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.02); }
+}
+.animate-oval-pulse { animation: ovalPulse 2.4s ease-in-out infinite; }
